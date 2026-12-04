@@ -28,7 +28,7 @@
   :root[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; padding: 32px 16px 48px; background: var(--bg); color: var(--ink);
+    margin: 0; padding: 32px 16px 24px; background: var(--bg); color: var(--ink);
     font: 400 1.0625rem/1.6 "Inter Tight", system-ui, sans-serif;
     font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
   }
@@ -40,6 +40,7 @@
   strong { font-weight: 600; color: var(--ink); }
   a { color: var(--series-1); }
   section { margin-block-end: 80px; }
+  section:last-of-type { margin-block-end: 0; }
   small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.3; }
   .note { color: var(--muted); font-size: .875rem; line-height: 1.45; margin-block: 12px 0; }
   .eyebrow { display: block; color: var(--muted); font-size: .8125rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; margin-block-end: 6px; }
@@ -93,6 +94,7 @@
   .jar-gap { position: absolute; inset-inline: 0; font-size: .8125rem; font-weight: 600; line-height: 1.2; }
   .jar-col b { display: block; font-size: 1.125rem; font-weight: 500; line-height: 1.1; }
   .jar-col .name { font-weight: 500; font-size: .9375rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .jar-col .code { display: none; text-decoration: none; }
   .left { color: var(--left); }
   .short { color: var(--short); }
 
@@ -135,7 +137,7 @@
   .heat-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 16px 40px; }
   .heat { display: grid; grid-template-columns: minmax(7rem, 11rem) repeat(7, minmax(2.6rem, 1fr)); gap: 3px; font-size: .75rem; align-items: center; }
   .heat span { color: var(--muted); text-align: center; }
-  .heat-pair figure { margin: 0; }
+  .heat-pair figure { margin: 0; min-inline-size: 0; overflow-x: auto; }
   .heat-pair h3 { margin-block-start: 8px; }
   .heat .hm-name, .heat .hm-name .qty { text-align: start; }
   .heat .hm-name { color: var(--ink-2); font-size: .8125rem; line-height: 1.2; }
@@ -177,12 +179,18 @@
   @media (max-width: 600px) {
     h1 { font-size: 2rem; }
     .hook b { font-size: 1.75rem; }
+    .jars { grid-template-columns: repeat(7, minmax(2.6rem, 1fr)); gap: 6px; }
     .jar-col b { font-size: .875rem; }
-    .jar-col .name { font-size: .75rem; }
+    .jar-col .name { display: none; }
+    .jar-col .code { display: block; font-size: .75rem; font-weight: 500; }
     .jar-gap { font-size: .6875rem; }
     .row { grid-template-columns: 1fr auto; gap: 4px 12px; }
     .row > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
     .axis-row { display: none; }
+    .heat { grid-template-columns: repeat(7, minmax(2.1rem, 1fr)); font-size: .6875rem; }
+    .heat > span:first-child { display: none; }
+    .heat .hm-name { grid-column: 1 / -1; padding-block-start: 6px; }
+    .heat i { min-block-size: 1.75rem; }
   }
 </style>
 </head>
@@ -377,7 +385,7 @@
       return `<div class="jar-col"><div class="jar-area">${ticks.map((t) => `<span class="tick" style="inset-block-end:${y(t)}">${n ? '' : `<b>${t * 100}%</b>`}</span>`).join('')}<span class="jar" style="block-size:${y(1)}"></span>
         <span class="fill" style="block-size:calc(${y(share)} - 5px)">${segs}</span>
         <span class="jar-gap ${r.gap[U.local] >= 0 ? 'left' : 'short'}" style="inset-block-end:calc(${y(Math.max(share, 1))} + 6px)">${signed(r.gap, c)}</span></div>
-        <b>${show(r.total, c)}</b><span class="name">${c.name}</span></div>`;
+        <b>${show(r.total, c)}</b><span class="name">${c.name}</span><abbr class="code" title="${esc(c.name)}">${c.code}</abbr></div>`;
     }).join('');
   }
 
@@ -426,7 +434,7 @@
     $('work-scale').innerHTML = `<span>Less work</span>${bands.map((b, i) => `<i class="l${i}">${b}</i>`).join('')}<span>More</span>`;
     $('work').innerHTML = D.salaries.map((s) => {
       const cols = ranked(scenario({ salary: s.id }));
-      return `<figure role="img" aria-label="Work time for everyday things on the ${esc(s.name.toLowerCase())}, by place"><h3>${esc(s.name)}</h3><div class="heat"><span></span>${cols.map((c) => `<span data-tip="${esc(c.name)}">${c.code}</span>`).join('')}`
+      return `<figure tabindex="0" role="img" aria-label="Work time for everyday things on the ${esc(s.name.toLowerCase())}, by place"><h3>${esc(s.name)}</h3><div class="heat"><span></span>${cols.map((c) => `<span data-tip="${esc(c.name)}">${c.code}</span>`).join('')}`
         + D.spotlight.map((id) => `<span class="hm-name">${item[id].name}<span class="qty">${item[id].unit}</span></span>${cols.map((c) => {
           const h = M.items[id][c.id].regular.hours[s.id];
           return h > 0 ? `<i class="l${level(h)}" data-tip="${esc(c.name)}: ${duration(h)}">${duration(h)}</i>` : `<i class="l0" data-tip="${esc(c.name)}: not available">—</i>`;
@@ -523,7 +531,7 @@
       `<tr><th scope="row"><span class="swatch" style="background:${areaColor(k.area)}"></span>${k.name}</th><td>${D.areas.find((a) => a.id === k.area).name}</td><td>${k.coicop}</td><td>${D.items.filter((i) => i.category === k.id).length}</td></tr>`).join('')}</tbody>`;
     const cell = (v, text) => `<td class="${v.sourced ? '' : 'ph'}">${text}${v.sourced ? `<sup>${v.n}</sup>` : ''}</td>`;
     $('pay').innerHTML = `<thead><tr><th scope="col">Place</th>${D.cityKeys.map((k) => `<th scope="col">${k.name}</th>`).join('')}</tr></thead><tbody>`
-      + ranked(scenario()).map((c) => `<tr><th scope="row">${c.name}<small>${c.country} · ${c.currency}</small></th>${D.cityKeys.map(({ id }) => cell(D.cityValues[c.id][id], number(D.cityValues[c.id][id].v, id.startsWith('salary') ? c.decimals : 6))).join('')}</tr>`).join('') + '</tbody>';
+      + ranked(scenario()).map((c) => `<tr><th scope="row">${c.name}<small>${c.country} · ${c.currency}</small></th>${D.cityKeys.map(({ id }) => cell(D.cityValues[c.id][id], number(D.cityValues[c.id][id].v, id.startsWith('salary') ? c.decimals : id.startsWith('fx') ? 6 : 1))).join('')}</tr>`).join('') + '</tbody>';
   }
 
   function render() {

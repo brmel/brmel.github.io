@@ -1,12 +1,11 @@
 ---
 title: "Where Life Is Easiest: a Minimum-Wage Month Takes 107% of Pay in Geneva"
 date: 2026-12-04
-draft: true
 wide: true
 description: "Cost of living, simplified: one person's month priced in seven cities and measured against local pay, as a share of salary and in hours of work."
 cover:
     image: "cover.jpg"
-    alt: "Seven jars of one month's take-home pay, filled with the month's costs by area, most of them overflowing"
+    alt: "Seven jars of one month's take-home pay, filled with the month's costs by area, with a dashed line where the pay runs out"
 findings:
   - "A minimum-wage month fits best in Geneva, at 107% of take-home pay; in 7 of 7 cities the pay does not cover it."
   - "The city with the cheapest prices is not the easiest to live in: its month costs 402% of a local minimum wage."
