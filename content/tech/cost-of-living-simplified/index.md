@@ -1,5 +1,5 @@
 ---
-title: "Cost of Living, Simplified: One Ordinary Month, Measured in Pay"
+title: "Cost of Living, Simplified"
 date: 2026-12-04
 wide: true
 description: "One person's month priced in seven cities and measured against local pay, as a share of salary and in hours of work."

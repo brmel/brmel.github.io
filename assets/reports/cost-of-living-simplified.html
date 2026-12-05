@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cost of Living, Simplified: One Ordinary Month, Measured in Pay</title>
+<title>Cost of Living, Simplified</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -192,7 +192,7 @@
 <body>
 <main class="wrap">
   <header>
-    <h1>Cost of Living, Simplified: One Ordinary Month, Measured in Pay</h1>
+    <h1>Cost of Living, Simplified</h1>
   </header>
 
   <section>
@@ -205,8 +205,8 @@
   </div>
 
   <section>
-    <h2>1. One Month of Pay, 7 Places</h2>
-    <p>Each jar holds one month of take-home pay. Above the dashed rim, the month costs more than the pay.</p>
+    <h2>1. Does One Month of Pay Cover the Month?</h2>
+    <p>Each jar is one month of take-home pay, and it fills up with what the month costs. Anything above the dashed line is money the pay does not cover.</p>
     <div class="controls" data-groups="salary,show"></div>
     <div class="legend" data-legend></div>
     <figure class="jars-scroll" tabindex="0" role="img" aria-label="For each place, a jar holding one month of take-home pay, filled with the month's costs by area; costs above the dashed rim are more than the pay"><div class="jars" id="jars"></div></figure>
@@ -220,34 +220,34 @@
   </section>
 
   <section>
-    <h2>3. Prices Alone, Before Pay</h2>
+    <h2>3. Which Places Are Expensive?</h2>
     <p id="index-lede"></p>
     <figure class="rows" id="index" role="img" aria-label="Cost of the same month in US dollars, as an index where the reference place is 100"></figure>
   </section>
 
   <section>
-    <h2>4. Minimum Wage or Median Salary</h2>
+    <h2>4. What a Typical Salary Changes</h2>
     <p id="gap-lede"></p>
     <div class="legend"><span><i style="background:var(--short);border-radius:50%"></i>Minimum wage</span><span><i style="background:var(--area-food);border-radius:50%"></i>Median salary</span><span><i style="border-inline-start:2px dashed var(--ink);border-radius:0"></i>One month of pay</span></div>
     <figure class="rows" id="gap" role="img" aria-label="Share of take-home pay the month takes, at minimum wage and at the median salary, per place"></figure>
   </section>
 
   <section>
-    <h2>5. How Long You Work for Everyday Things</h2>
+    <h2>5. How Long You Work to Buy Everyday Things</h2>
     <p id="work-lede"></p>
     <div class="scale" id="work-scale" aria-hidden="true"></div>
     <div class="heat-pair" id="work"></div>
   </section>
 
   <section>
-    <h2>6. Category by Category</h2>
-    <p>Rows add up to the total; the deeper the colour, the bigger the bite.</p>
+    <h2>6. What Each Part of the Month Costs</h2>
+    <p>Each column adds up to the month's total. The darker the cell, the bigger the cost.</p>
     <div class="controls" data-groups="salary,show"></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Monthly cost by category and place"><table id="categories"></table></div>
   </section>
 
   <section>
-    <h2>7. The Whole Basket</h2>
+    <h2>7. Every Item, Place by Place</h2>
     <p id="items-lede"></p>
     <div class="controls" data-groups="show"></div>
     <div class="table-wrap tall" tabindex="0" role="region" aria-label="Every item in the basket and its price in each place"><table id="items"></table></div>
@@ -256,12 +256,12 @@
   </section>
 
   <section>
-    <h2>8. The Data Behind It</h2>
-    <p>One row per source, with the page it was read from; several sources make a median.</p>
-    <h3>Coverage, category by place</h3>
+    <h2>8. Where the Prices Come From</h2>
+    <p>Every price was read from a real shop, rental listing, operator or official page, linked below. When several sources give a price, the middle one is used.</p>
+    <h3>Sources per category</h3>
     <p class="note">Sources per item, on average; the darker, the more sources.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Average number of sources per item, by category and place"><div class="coverage summary" id="coverage-summary"></div></div>
-    <h3>Coverage, item by place</h3>
+    <h3>Sources per item</h3>
     <div class="legend"><span><i style="box-shadow:inset 0 0 0 1px var(--line);border-radius:3px"></i>No source</span><span><i style="background:color-mix(in srgb, var(--left) 45%, transparent);border-radius:3px"></i>One source</span><span><i style="background:var(--left);border-radius:3px"></i>Two or more</span></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Which items have sourced prices in each place"><div class="coverage" id="coverage"></div></div>
     <h3>Every source</h3>
@@ -276,11 +276,11 @@
   </section>
 
   <section>
-    <h2>9. How the Numbers Are Built</h2>
+    <h2>9. How the Numbers Are Calculated</h2>
     <p class="formula">share of pay = Σ (monthly quantity × local price) ÷ monthly take-home pay</p>
-    <p><strong>Add the money, then divide once.</strong> Averaging percentages would weigh a kilo of apples like a month of rent. Summing first lets every item weigh what it costs, and the categories add up to the total. Prices and pay are both local, so no exchange rate is involved.</p>
-    <p><strong>Prices between places</strong> use the same basket in US dollars over its cost in the reference place: a fixed-basket index, as statistics offices compute it. Item price ratios are never averaged.</p>
-    <p><strong>Limits.</strong> One basket for everyone ignores local habits, so it overstates costs where the basket is foreign. Several sources for one price give their median.</p>
+    <p><strong>Add up the money first, then compare it with pay.</strong> Averaging percentages would count a kilo of apples as much as a month of rent. Adding up the money first lets each item count for what it costs. Prices and pay are both in the local currency, so no exchange rate is needed.</p>
+    <p><strong>Comparing prices between places</strong> means pricing the whole month in US dollars and dividing it by its cost in Montréal, times 100. Statistics offices compare prices the same way.</p>
+    <p><strong>Limits.</strong> Everyone gets the same shopping list, whatever the local habits, so a place where people live differently can look more expensive than it is.</p>
     <div class="cards">
       <div class="card"><b>Quantities</b><p>One adult living alone, cooking at home. A week × 52 ÷ 12.</p></div>
       <div class="card"><b>Pay</b><p>Single, no children, after tax and contributions; full time.</p></div>
@@ -374,7 +374,7 @@
 
   function mix(S) {
     const I = S.insights.headlineOfSpending, area = D.areas.findIndex((a) => a.id === D.headline.area);
-    $('mix-lede').innerHTML = `The bill alone, without the pay: ${D.areas[area].name.toLowerCase()} takes <strong>${pct(I.low.v)} to ${pct(I.high.v)}</strong> of it.`;
+    $('mix-lede').innerHTML = `How each place's month splits between food, housing, transport and the rest. ${D.areas[area].name} takes the most: <strong>${pct(I.low.v)} to ${pct(I.high.v)}</strong> of the spending.`;
     $('mix').innerHTML = S.order.map((id) => {
       const r = S.cities[id];
       return `<div class="row"><span class="row-name">${city[id].name}</span><span class="stack">${D.areas.map((a, i) => [a, r.areaOfSpending[i]]).filter(([, s]) => s > 0).map(([a, s]) =>
@@ -386,7 +386,8 @@
     const ref = city[D.reference].name;
     const max = Math.max(...S.order.map((id) => S.cities[id].priceIndex)) * 1.08;
     const x = (v) => `${(100 * v / max).toFixed(2)}%`;
-    $('index-lede').innerHTML = `The same basket in US dollars, ${ref} = 100. Low prices alone do not make an easy month.`;
+    const cheap = S.insights.priceIndex.low.city;
+    $('index-lede').innerHTML = `The same month, priced in US dollars and compared with ${ref}. ${ref} is 100: a place at 50 costs half as much, a place at 200 twice as much. Low prices do not mean an easy life: ${city[cheap].name} is the cheapest, but local pay is so low that the month takes <strong>${pct(S.cities[cheap].total[U.share])}</strong> of a ${salaryName()}.`;
     $('index').innerHTML = [...S.order].sort((a, b) => S.cities[a].priceIndex - S.cities[b].priceIndex).map((id) => {
       const r = S.cities[id];
       const tip = D.areas.map((a, i) => `${a.name} ${Math.round(r.priceIndexByArea[i])}`).join(' · ');
@@ -399,7 +400,7 @@
     const rows = [...S.order].sort((a, b) => S.cities[a].shareBySalary[lo] - S.cities[b].shareBySalary[lo]);
     const scale = Math.max(1, ...rows.map((id) => S.cities[id].shareBySalary[lo])) * 1.08;
     const x = (v) => `${(100 * v / scale).toFixed(2)}%`;
-    $('gap-lede').textContent = 'The same month, paid two ways: the gap is what a middle-class job buys.';
+    $('gap-lede').textContent = 'The same month, on two incomes: the minimum wage and the median salary, the pay in the middle, where half of workers earn less and half earn more. Past the dashed line, one month of pay is not enough.';
     $('gap').innerHTML = rows.map((id) => {
       const s = S.cities[id].shareBySalary;
       return `<div class="row"><span class="row-name">${city[id].name}</span><span class="track"><span class="pay-line" style="inset-inline-start:${x(1)}"></span>
@@ -413,7 +414,7 @@
   function work() {
     const level = (h) => WORK_LEVELS.filter((m) => 60 * h >= m).length;
     const bands = ['under 5 min', '5–15 min', '15–60 min', '1–3 h', '3–10 h', 'over 10 h'];
-    $('work-lede').textContent = 'Prices differ by currency; minutes of work mean the same everywhere.';
+    $('work-lede').textContent = 'Prices in different currencies are hard to compare. Time is not: here is how long you work to pay for each thing.';
     $('work-scale').innerHTML = `<span>Less work</span>${bands.map((b, i) => `<i class="l${i}">${b}</i>`).join('')}<span>More</span>`;
     $('work').innerHTML = D.salaries.map((s) => {
       const cols = ranked(scenario({ salary: s.id }));
@@ -457,7 +458,7 @@
       return `color-mix(in srgb, var(${t < 0 ? '--left' : '--short'}) ${Math.round(45 * Math.abs(t))}%, transparent)`;
     };
     $('items-lede').textContent = perUnit
-      ? 'How long the chosen pay works for one unit: a kilo, a litre, a meal, a month.'
+      ? 'How long you work to pay for one unit of each item: a kilo, a litre, a meal, a month.'
       : 'Each cell is the price of one unit: a kilo, a litre, a meal, a month.';
     let rows = '', last = '';
     for (const it of D.items) {
