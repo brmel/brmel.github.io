@@ -97,7 +97,7 @@ only `/reports/`. Every Tech and Adventures page has an `index.md` twin.
 | `assets/css/` | the stylesheet, cascade by file number |
 | `i18n/`, `data/` | UI strings; PariData |
 | `scripts/` | `check.sh`, `gates.sh`, `scripts/checks/`, `audit.py`, `scripts/generate/` |
-| `docs/` | brand, voice, playbooks, `docs/decisions.md`, `docs/backlog.md`, `docs/roadmap.md` |
+| `docs/` | brand, voice, playbooks, `docs/decisions.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/video/` |
 
 The full map, every template and partial, the stylesheet table and the content model are in
 [ARCHITECTURE.md](ARCHITECTURE.md).
