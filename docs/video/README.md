@@ -12,6 +12,8 @@ System version: see `brand-video.yaml` (`version`). Every episode records the ve
 A video earns its slot only if it makes a reader open the site: the article behind the story, then
 the resume. Every episode points at a published ibraverse page that proves the claim.
 
+Tracking issue: #31.
+
 ## Gate
 
 Production waits on decision D0 (a personal milestone). Writing on paper (briefs, scripts, prompt
