@@ -1,0 +1,79 @@
+# Video extract of the brand. Source of truth for values: assets/css/00-tokens.css,
+# layouts/_partials/brand/mark.html, docs/brand-guidelines.md, docs/voice.md.
+# Where this file and those disagree, those win and this file is fixed.
+version: 0.1
+updated: 2026-12-13
+lane: personal
+
+claim: "The engineer who evaluates."
+proof_rule: every episode links to one published ibraverse.ca page that proves its number
+
+colours:                                       # light theme, 00-tokens.css
+  ground: "#ffffff"        # --bg
+  well: "#f1f3f4"          # --bg-alt
+  ink: "#1f1f1f"           # --ink
+  ink_soft: "#444746"      # --ink-soft
+  rule: "#dadce0"          # --rule
+  accent: "#a8431a"        # --accent: the mark, the one number, the CTA. Never body text.
+  dark_ground: "#131314"   # dark theme --bg, for night shots' captions only
+  dark_accent: "#e2876a"   # dark theme --accent
+
+type:
+  sans: "Inter Tight"      # 500 titles, 600 captions; sentence case
+  mono: "JetBrains Mono"   # code on screen only
+  arabic: "IBM Plex Sans Arabic"
+  never_add_a_family: true
+
+mark:
+  source: layouts/_partials/brand/mark.html   # compass-aperture: concentric circles + N/S/E/W ticks
+  colour: accent
+  rendered_by: code (Remotion SVG), never by AI
+
+captions:
+  font: "Inter Tight 600"
+  size_px_at_1080w: 54
+  case: sentence
+  max_lines: 2
+  max_chars_per_line: 32
+  style: ink on a white pill (ground at 92% opacity, radius 16px), or ground-white text on ink pill at night
+  accent_use: the one number in the line, nothing else
+  safe_zone: keep inside y 300..1500 of 1920 (platform UI)
+  burned_in: true
+  languages: {linkedin: en, instagram: en + fr subtitles file, facebook: fr or darija, x: en}
+
+end_card:
+  duration_s: 1.5
+  layout: white ground, mark 220px centred, claim under it (ink 500), CTA line (accent)
+  cta_default: "Full story: ibraverse.ca"
+  rendered_by: code
+
+signature_transition:
+  name: aperture match cut
+  rule: >
+    Cut on a circle. A round shape in the outgoing shot (lens, dial, sun, round window, cup rim)
+    lands on a round shape in the same place in the incoming shot; the mark's four ticks flash
+    for 6 frames in accent over the cut. Built in edit, never generated.
+  flagship_use: Algiers -> Montreal (pending decision D2 in the tracking issue)
+
+voice:
+  speaker: Brahim, his real voice, always
+  ai_avatar: never
+  tts_for_him: never
+  register: docs/voice.md (first person, chronological, numbers with units, no slogans)
+
+privacy:   # absolute
+  - his real face only; no AI likeness of him
+  - no employer material, no customer stories, no product names from his job (decision D1)
+  - no real-time location, no routine spots (home, office, gym, commute); past trips only (decision D2)
+  - no other people's identifiable faces, in footage or in AI b-roll
+  - Rekba, TikiPro, Farkad, MV Radar, MonStage are not featured in personal episodes; they have their own lanes
+
+claims:
+  allowed: numbers and events printed on a live ibraverse.ca page, with that page linked in the first comment
+  forbidden:
+    - anything an ibraverse page does not state today
+    - pay, career plans, employer names beyond the public resume
+    - AI-generated footage presented as real (set the Meta AI label on every post with Veo b-roll)
+
+ai_never_draws: [text, numbers, UI, logos, the mark, barcodes, screens]
+format: {master: "1080x1920", fps: 30, cover_frame: true, max_length_s: 45}

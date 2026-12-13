@@ -21,7 +21,7 @@ the templates.
 | `static/` | files served verbatim: favicons, `static/fonts/`, social cards in `static/og/`, `static/robots.txt`, `static/CNAME` |
 | `scripts/` | build entry points, gates, audit and generators (below) |
 | `.github/workflows/site.yml` | CI and deployment |
-| `docs/` | brand, voice, playbooks, decisions, backlog, roadmap |
+| `docs/` | brand, voice, playbooks, decisions, backlog, roadmap; `docs/video/` for the story-video system (outside the build) |
 | `.claude/skills/` | agent skills; see [AGENTS.md](AGENTS.md) |
 
 ## Templates
